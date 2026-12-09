@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "Job": {
+      "title": "Job",
+      "description": "Recruitment opportunity published by CareerToday administrators.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "titleEn": { "type": "string", "maxLength": 180 },
+        "industry": {
+          "type": "string",
+          "enum": [
+            "FMCG/Manufacturing",
+            "IT/Tech",
+            "Finance/Banking",
+            "Logistics",
+            "Retail/F&B",
+            "Pharmaceutical",
+            "Other"
+          ],
+          "maxLength": 60
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Senior/Manager", "Specialist/Engineer", "Intern/Fresher"],
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "enum": ["TP.HCM", "Hà Nội", "Bình Dương", "Dubai/UAE", "Remote"],
+          "maxLength": 60
+        },
+        "salary": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "salaryEn": { "type": "string", "maxLength": 120 },
+        "posted": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "postedEn": { "type": "string", "maxLength": 80 },
+        "desc": { "type": "string", "minLength": 5, "maxLength": 100000 },
+        "descEn": { "type": "string", "maxLength": 100000 },
+        "isHot": { "type": "boolean" },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "industry",
+        "level",
+        "location",
+        "salary",
+        "posted",
+        "desc",
+        "isHot",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "HR insights and blog post authored by CareerToday.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleEn": { "type": "string", "maxLength": 200 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Thị trường lao động",
+            "Quản trị nhân sự",
+            "Bí quyết phỏng vấn",
+            "Sự kiện CareerToday"
+          ],
+          "maxLength": 80
+        },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "summaryEn": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "minLength": 10, "maxLength": 700000 },
+        "contentEn": { "type": "string", "maxLength": 700000 },
+        "imageUrl": { "type": "string", "maxLength": 850000 },
+        "publishedDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "metaTitle": { "type": "string", "maxLength": 200 },
+        "metaDescription": { "type": "string", "maxLength": 500 },
+        "metaKeywords": { "type": "string", "maxLength": 400 },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "summary",
+        "content",
+        "publishedDate",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized CareerToday administrator entry.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "name": { "type": "string", "maxLength": 120 },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "addedByUid", "createdAt"]
+    },
+    "JobOrder": {
+      "title": "JobOrder",
+      "description": "Corporate client recruitment consultation request.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "contactPerson": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-\\s().]{6,30}$"
+        },
+        "email": { "type": "string", "maxLength": 180 },
+        "serviceType": {
+          "type": "string",
+          "enum": ["ess", "online", "consulting"],
+          "maxLength": 40
+        },
+        "positionAndHeadcount": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "closed"],
+          "maxLength": 30
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName",
+        "contactPerson",
+        "phone",
+        "serviceType",
+        "positionAndHeadcount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CvSubmission": {
+      "title": "CvSubmission",
+      "description": "Candidate CV or job application submission.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-\\s().]{6,30}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 180,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "industry": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "jobId": { "type": "string", "maxLength": 128 },
+        "jobTitle": { "type": "string", "maxLength": 180 },
+        "portfolioUrl": { "type": "string", "maxLength": 400 },
+        "note": { "type": "string", "maxLength": 2000 },
+        "cvFileName": { "type": "string", "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "archived"],
+          "maxLength": 30
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "phone",
+        "email",
+        "industry",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/Job" },
+      "description": "Publicly readable job postings managed by CareerToday admins."
+    },
+    "/news/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Publicly readable blog articles managed by CareerToday admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized admin accounts keyed by sanitized lowercase email."
+    },
+    "/jobOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/JobOrder" },
+      "description": "Employer consultation requests; create-only for visitors, read/manage for admins."
+    },
+    "/cvSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/CvSubmission" },
+      "description": "Candidate CV submissions; create-only for visitors, read/manage for admins."
+    }
+  }
+}

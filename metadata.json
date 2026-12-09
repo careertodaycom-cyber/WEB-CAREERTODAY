@@ -1,0 +1,6 @@
+{
+  "name": "CareerToday Group",
+  "description": "Công ty TNHH CareerToday (CAREERTODAY COMPANY LIMITED) — Đối tác tư vấn tuyển dụng nhân sự cấp cao (Headhunting / ESS) và giải pháp nhân lực toàn diện.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
